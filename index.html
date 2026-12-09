@@ -1,148 +1,788 @@
 <!DOCTYPE html>
-<html lang="fr-FR">
+<html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demande d’admission — Collège Melkart</title>
-<meta name="description" content="Demande d’admission — Collège Melkart">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demande d'admission 2027-2028 - Collège Melkart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-purple: #6a1b9a;
+            --primary-teal: #00796b;
+            --primary-navy: #1e293b;
+            --bg-light-green: #e8f5e9;
+            --border-color: #cfd8dc;
+            --text-main: #333;
+            --text-muted: #555;
+            --input-bg: #f4f7f6;
+        }
 
-<!-- ============================================================
-     INLINE FIX STYLES
-     These prevent the "giant icon" problem when the Squarespace
-     CSS files are missing or not loaded on GitHub Pages.
-     ============================================================ -->
-<style>
-  /* Base reset so unstyled SVGs don't blow up */
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-  /* Constrain ALL inline SVG icons to a sane size */
-  svg {
-    width: 24px;
-    height: 24px;
-    max-width: 24px;
-    max-height: 24px;
-    display: inline-block;
-    vertical-align: middle;
-  }
-  /* The hidden symbol-defs SVG must stay hidden */
-  svg[style*="display:none"],
-  svg[style*="display: none"] { display: none !important; }
+        body {
+            color: var(--text-main);
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
 
-  /* Header layout fallback */
-  header, .header-inner, .header-display-desktop, .header-display-mobile {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding: 12px 24px;
-  }
-  .header-title-logo img {
-    max-height: 90px;
-    width: auto;
-    display: block;
-  }
-  .header-nav-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .header-nav-folder-content { display: none; } /* collapsed by default */
-  .header-nav-item:hover .header-nav-folder-content { display: block; position: absolute; background: #fff; padding: 8px; z-index: 10; }
-  .header-actions-action--social { display: flex; gap: 10px; }
-  .header-actions-action--social .icon svg { width: 22px; height: 22px; }
+        /* --- Header & Navbar --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            border-bottom: 1px solid #eee;
+            flex-wrap: wrap;
+        }
 
-  /* Hide cart + burger if they render oddly */
-  #floatingCart { display: none !important; }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
 
-  /* Form fallback styling */
-  form, .sqs-block-form { max-width: 720px; margin: 32px auto; padding: 0 16px; }
-  input, select, textarea, button {
-    font: inherit;
-    padding: 10px 14px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    width: 100%;
-    margin-bottom: 12px;
-  }
-  button[type="submit"] {
-    background: #1a1a1a; color: #fff; border: none; cursor: pointer; width: auto;
-  }
+        .logo-area img {
+            height: 50px; /* Placeholder for actual logos */
+            object-fit: contain;
+        }
+        
+        .logo-placeholder {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .logo-placeholder div {
+            width: 60px;
+            height: 40px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #777;
+        }
 
-  /* Main content spacing */
-  main, #page, .sqs-layout { padding: 24px 16px; }
-  img { max-width: 100%; height: auto; }
-</style>
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            font-size: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        nav a.active {
+            color: var(--primary-purple);
+            border-bottom: 2px solid var(--primary-purple);
+            padding-bottom: 2px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-left: 20px;
+            color: var(--primary-navy);
+            font-size: 18px;
+        }
+
+        /* --- Hero Banner --- */
+        .hero-banner {
+            height: 80px;
+            background: linear-gradient(to right, #e0f2e9, #ffffff, #e0f2e9);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 40px;
+        }
+
+        .pause-btn {
+            background-color: #888;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* --- Main Container --- */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* --- Form Header --- */
+        .form-header {
+            margin-bottom: 40px;
+        }
+
+        .form-header img {
+            height: 80px;
+            margin-bottom: 20px;
+        }
+        
+        .form-header h1 {
+            font-size: 42px;
+            font-weight: 300;
+            color: var(--primary-purple);
+            margin-bottom: 10px;
+        }
+
+        /* --- Form Sections --- */
+        .section-title {
+            color: var(--primary-teal);
+            font-weight: 600;
+            margin-top: 40px;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .section-subtitle {
+            color: var(--primary-purple);
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+
+        .section-desc {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .subsection-header {
+            background-color: var(--bg-light-green);
+            padding: 10px 15px;
+            font-size: 18px;
+            color: var(--text-muted);
+            margin: 25px 0 20px 0;
+            border-radius: 3px;
+        }
+
+        .required-note {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* --- Form Grids --- */
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .required {
+            color: #d32f2f;
+        }
+
+        /* --- Inputs --- */
+        input[type="text"],
+        input[type="date"],
+        input[type="email"],
+        input[type="tel"],
+        textarea {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 15px;
+            background-color: var(--input-bg);
+            width: 100%;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary-teal);
+            background-color: #fff;
+        }
+
+        /* --- Radio & Checkboxes --- */
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 4px;
+            background-color: #fff;
+        }
+
+        .checkbox-group {
+            border: none;
+            padding: 0;
+            background: transparent;
+        }
+
+        .radio-group label, .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-bottom: 0;
+        }
+
+        /* --- Tables --- */
+        .form-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .form-table th, .form-table td {
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            text-align: left;
+        }
+
+        .form-table th {
+            background-color: var(--primary-navy);
+            color: white;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .form-table td {
+            background-color: var(--input-bg);
+        }
+
+        .form-table td label {
+            font-size: 15px;
+            color: var(--text-main);
+            display: block;
+        }
+
+        .form-table td input {
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+        }
+        
+        .form-table td:first-child {
+            background-color: #fff;
+        }
+
+        /* --- Buttons & Lists --- */
+        .btn-add {
+            background-color: var(--primary-navy);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 10px;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-navy);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 20px;
+            width: 250px;
+        }
+
+        /* --- Lists (Documents) --- */
+        .document-list {
+            margin-left: 20px;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .document-list li {
+            margin-bottom: 8px;
+        }
+
+        .note {
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .declaration-text {
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .footer-info {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 30px;
+            line-height: 1.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .form-header h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-<!-- ============================================================
-     HEADER (content unchanged)
-     ============================================================ -->
-<header>
-  <div class="header-inner">
-    <div class="header-title-logo">
-      <a href="https://www.melkart.edu.lb/">
-        <!-- If the _files folder is missing, this img will 404 but won't break layout -->
-        <img src="./Demande d’admission — Collège Melkart_files/header+web.png" alt="Collège Melkart">
-      </a>
+    <!-- Header Section -->
+    <header>
+        <div class="logo-area">
+            <!-- Note: In a real scenario, use actual image tags <img src="..."> -->
+            <div class="logo-placeholder">
+                <div>Logo Melkart</div>
+                <div>AEFE</div>
+                <div>Homologation</div>
+                <div>EF3D</div>
+            </div>
+        </div>
+        <nav>
+            <a href="#" class="active">L'établissement</a>
+            <a href="#">Les Cycles</a>
+            <a href="#">Informations Pratiques</a>
+            <div class="social-icons">
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-linkedin-in"></i>
+                <i class="fab fa-youtube"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+        <button class="pause-btn"><i class="fas fa-pause"></i></button>
     </div>
 
-    <nav>
-      <ul class="header-nav-list">
-        <li class="header-nav-item header-nav-item--folder">
-          <span>L'établissement</span>
-          <ul class="header-nav-folder-content">
-            <li><a href="https://www.melkart.edu.lb/historique">Historique</a></li>
-            <li><a href="https://www.melkart.edu.lb/mot-du-chef-detablissement">Mot du Chef d’établissement</a></li>
-            <li><a href="https://www.melkart.edu.lb/projet-detablissement">Projet d’établissement</a></li>
-            <li><a href="https://www.melkart.edu.lb/demande-dadmission">Demande d’admission</a></li>
-          </ul>
-        </li>
-        <li class="header-nav-item header-nav-item--folder">
-          <span>Les Cycles</span>
-          <ul class="header-nav-folder-content">
-            <li><a href="https://www.melkart.edu.lb/maternelle">Maternelle</a></li>
-            <li><a href="https://www.melkart.edu.lb/primaire">Primaire</a></li>
-            <li><a href="https://www.melkart.edu.lb/college">Collège</a></li>
-            <li><a href="https://www.melkart.edu.lb/college-1">Lycée</a></li>
-          </ul>
-        </li>
-        <li class="header-nav-item">
-          <a href="https://www.melkart.edu.lb/informations-pratiques">Informations Pratiques</a>
-        </li>
-      </ul>
-    </nav>
+    <!-- Main Form Container -->
+    <div class="container">
+        
+        <div class="form-header">
+            <!-- Placeholder for the big logo in the form -->
+            <div style="width: 200px; height: 100px; background-color: #f0f0f0; display: flex; align-items: center; justify-content: center; border: 1px solid #ccc;">College Melkart Logo</div>
+            <h1 style="margin-top: 20px;">Demande d'admission 2027-2028</h1>
+            <p>Louaïzé · Hazmieh</p>
+        </div>
 
-    <div class="header-actions-action--social">
-      <a href="https://www.facebook.com/CollegeMelkart/" aria-label="Facebook">
-        <svg viewBox="23 23 64 64"><use href="#facebook-unauth-icon"/></svg>
-      </a>
-      <a href="https://www.instagram.com/college.melkart/?hl=en" aria-label="Instagram">
-        <svg viewBox="23 23 64 64"><use href="#instagram-unauth-icon"/></svg>
-      </a>
-      <a href="https://www.linkedin.com/school/coll%C3%A8ge-melkart/" aria-label="LinkedIn">
-        <svg viewBox="23 23 64 64"><use href="#linkedin-unauth-icon"/></svg>
-      </a>
-      <a href="https://www.youtube.com/channel/UC6aLMCD35WY1R0eSmXoI4mw" aria-label="YouTube">
-        <svg viewBox="23 23 64 64"><use href="#youtube-unauth-icon"/></svg>
-      </a>
+        <form action="#" method="POST">
+            
+            <p class="required-note">Les champs marqués d'un astérisque (*) sont obligatoires. Si une rubrique ne vous concerne pas, indiquez « Sans objet » dans les champs de texte.</p>
+
+            <!-- SECTION 1 -->
+            <div class="section-title">01 / VOTRE ENFANT</div>
+            <div class="section-subtitle">Faisons connaissance</div>
+            <p class="section-desc">Informations personnelles, scolarité et famille.</p>
+
+            <div class="subsection-header">01 Informations personnelles</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nom <span class="required">*</span></label>
+                    <input type="text" name="nom_enfant">
+                </div>
+                <div class="form-group">
+                    <label>Prénom <span class="required">*</span></label>
+                    <input type="text" name="prenom_enfant">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Lieu de naissance <span class="required">*</span></label>
+                    <input type="text" name="lieu_naissance">
+                </div>
+                <div class="form-group">
+                    <label>Date de naissance <span class="required">*</span></label>
+                    <input type="date" name="date_naissance">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nationalité <span class="required">*</span></label>
+                    <input type="text" name="nationalite">
+                </div>
+                <div class="form-group">
+                    <label>Autre nationalité <span class="required">*</span></label>
+                    <input type="text" name="autre_nationalite">
+                </div>
+            </div>
+
+            <div class="form-row" style="margin-top: 20px;">
+                <div class="form-group">
+                    <label>Numéro et lieu du registre d'état civil <span class="required">*</span></label>
+                    <input type="text" name="registre_etat_civil">
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label>Sexe <span class="required">*</span></label>
+                <div class="radio-group">
+                    <label><input type="radio" name="sexe" value="M"> M</label>
+                    <label><input type="radio" name="sexe" value="F"> F</label>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label>Classe demandée pour l'année scolaire 2027-2028 <span class="required">*</span></label>
+                <input type="text" name="classe_demandee">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label>Situation familiale (le cas échéant)</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="situation" value="orphelin_pere"> Orphelin de père</label>
+                    <label><input type="checkbox" name="situation" value="orphelin_mere"> Orphelin de mère</label>
+                    <label><input type="checkbox" name="situation" value="parents_divorces"> Parents divorcés</label>
+                </div>
+            </div>
+
+            <div class="subsection-header">02 Établissement scolaire ou garderie fréquenté(e)</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nom de l'établissement ou de la garderie <span class="required">*</span></label>
+                    <input type="text" name="etablissement_actuel">
+                </div>
+                <div class="form-group">
+                    <label>Classe fréquentée <span class="required">*</span></label>
+                    <input type="text" name="classe_frequentee">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group" style="max-width: 48%;">
+                    <label>Année scolaire <span class="required">*</span></label>
+                    <input type="text" name="annee_scolaire_actuelle">
+                </div>
+            </div>
+
+            <p class="required-note" style="margin-top: 30px;">Les champs signalés par un astérisque sont obligatoires. Pour une liste vide, indiquez « Aucun ».</p>
+
+            <!-- SECTION 2 -->
+            <div class="section-title">02 / ACCOMPAGNEMENT ET DOSSIER</div>
+            <div class="section-subtitle">Bien accueillir votre enfant</div>
+
+            <div class="subsection-header">03 Apprentissage et accompagnement</div>
+            <p class="section-desc">Ces informations nous permettront de mieux comprendre les besoins de votre enfant.</p>
+
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label>Votre enfant rencontre-t-il des difficultés d'apprentissage ? <span class="required">*</span></label>
+                <div class="radio-group">
+                    <label><input type="radio" name="difficultes" value="oui"> Oui</label>
+                    <label><input type="radio" name="difficultes" value="non"> Non</label>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label>Votre enfant bénéficie-t-il actuellement d'un suivi spécialisé ? <span class="required">*</span></label>
+                <div class="radio-group">
+                    <label><input type="radio" name="suivi_specialise" value="oui"> Oui</label>
+                    <label><input type="radio" name="suivi_specialise" value="non"> Non</label>
+                </div>
+            </div>
+            <p class="section-desc">Psychologue, orthopédagogue, orthophoniste, psychomotricien(ne), autre spécialiste.</p>
+
+            <!-- SECTION 3 -->
+            <div class="section-title">03 / VOTRE FAMILLE</div>
+            <div class="section-subtitle">Les coordonnées de la famille</div>
+
+            <div class="subsection-header">04 Adresse permanente</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Ville <span class="required">*</span></label>
+                    <input type="text" name="ville">
+                </div>
+                <div class="form-group">
+                    <label>Rue <span class="required">*</span></label>
+                    <input type="text" name="rue">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Immeuble <span class="required">*</span></label>
+                    <input type="text" name="immeuble">
+                </div>
+                <div class="form-group">
+                    <label>Téléphone domicile <span class="required">*</span></label>
+                    <input type="tel" name="tel_domicile">
+                </div>
+            </div>
+
+            <div class="subsection-header">05 Frères et sœurs</div>
+            
+            <div class="checkbox-group" style="margin-bottom: 20px;">
+                <label><input type="checkbox" name="aucun_frere"> Aucun frère ou sœur</label>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Prénom <span class="required">*</span></label>
+                    <input type="text" name="frere_prenom">
+                </div>
+                <div class="form-group">
+                    <label>Date de naissance <span class="required">*</span></label>
+                    <input type="date" name="frere_ddn">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Classe <span class="required">*</span></label>
+                    <input type="text" name="frere_classe">
+                </div>
+                <div class="form-group">
+                    <label>Établissement scolaire <span class="required">*</span></label>
+                    <input type="text" name="frere_ecole">
+                </div>
+            </div>
+
+            <button type="button" class="btn-add">Ajouter un frère ou une sœur</button>
+
+            <div class="subsection-header" style="margin-top: 30px;">06 Parents : identité et coordonnées</div>
+
+            <table class="form-table">
+                <thead>
+                    <tr>
+                        <th>Renseignements</th>
+                        <th>Père</th>
+                        <th>Mère</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><label>Prénom(s) / nom <span class="required">*</span></label></td>
+                        <td><label style="margin-bottom:5px; font-size:13px; color:#666;">Prénom et nom</label><input type="text" name="pere_nom"></td>
+                        <td><label style="margin-bottom:5px; font-size:13px; color:#666;">Prénom et nom de jeune fille</label><input type="text" name="mere_nom"></td>
+                    </tr>
+                    <tr>
+                        <td><label>Téléphone portable <span class="required">*</span></label></td>
+                        <td><input type="tel" name="pere_tel"></td>
+                        <td><input type="tel" name="mere_tel"></td>
+                    </tr>
+                    <tr>
+                        <td><label>Courrier électronique <span class="required">*</span></label></td>
+                        <td><input type="email" name="pere_email"></td>
+                        <td><input type="email" name="mere_email"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- SECTION 4 -->
+            <div class="section-title">04 / VOTRE FAMILLE</div>
+            <div class="section-subtitle">Parents et projet d'inscription</div>
+
+            <div class="subsection-header">07 Parcours scolaire et universitaire des parents</div>
+            <table class="form-table">
+                <thead>
+                    <tr>
+                        <th>Renseignements</th>
+                        <th>Père</th>
+                        <th>Mère</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><label>Dernier établissement scolaire fréquenté <span class="required">*</span></label></td>
+                        <td><input type="text" name="pere_ecole"></td>
+                        <td><input type="text" name="mere_ecole"></td>
+                    </tr>
+                    <tr>
+                        <td><label>Dernière université fréquentée <span class="required">*</span></label></td>
+                        <td><input type="text" name="pere_univ"></td>
+                        <td><input type="text" name="mere_univ"></td>
+                    </tr>
+                    <tr>
+                        <td><label>Dernier diplôme obtenu <span class="required">*</span></label></td>
+                        <td><input type="text" name="pere_diplome"></td>
+                        <td><input type="text" name="mere_diplome"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="subsection-header">08 Informations sur les parents</div>
+            <table class="form-table">
+                <thead>
+                    <tr>
+                        <th>Renseignements</th>
+                        <th>Père</th>
+                        <th>Mère</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><label>Profession <span class="required">*</span></label></td>
+                        <td><input type="text" name="pere_profession"></td>
+                        <td><input type="text" name="mere_profession"></td>
+                    </tr>
+                    <tr>
+                        <td><label>Nom de la société <span class="required">*</span></label></td>
+                        <td><input type="text" name="pere_societe"></td>
+                        <td><input type="text" name="mere_societe"></td>
+                    </tr>
+                    <tr>
+                        <td><label>Département <span class="required">*</span></label></td>
+                        <td><input type="text" name="pere_dept"></td>
+                        <td><input type="text" name="mere_dept"></td>
+                    </tr>
+                    <tr>
+                        <td><label>Poste occupé <span class="required">*</span></label></td>
+                        <td><input type="text" name="pere_poste"></td>
+                        <td><input type="text" name="mere_poste"></td>
+                    </tr>
+                    <tr>
+                        <td><label>Domaine d'activité (à détailler) <span class="required">*</span></label></td>
+                        <td><input type="text" name="pere_domaine"></td>
+                        <td><input type="text" name="mere_domaine"></td>
+                    </tr>
+                    <tr>
+                        <td><label>Adresse de travail <span class="required">*</span></label></td>
+                        <td><input type="text" name="pere_adresse_travail"></td>
+                        <td><input type="text" name="mere_adresse_travail"></td>
+                    </tr>
+                    <tr>
+                        <td><label>Téléphone bureau <span class="required">*</span></label></td>
+                        <td><input type="tel" name="pere_tel_bureau"></td>
+                        <td><input type="tel" name="mere_tel_bureau"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="subsection-header">09 Votre motivation</div>
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label>Précisez votre motivation personnelle dans le choix de notre établissement. <span class="required">*</span></label>
+                <textarea rows="5" name="motivation"></textarea>
+            </div>
+
+            <div class="subsection-header">10 Documents à transmettre par courriel</div>
+            <p class="section-desc">Merci de transmettre les documents suivants à <strong>admissions@melkart.edu.lb</strong>.</p>
+            <ul class="document-list">
+                <li>Photos passeport récentes : 3 en maternelle, 1 du CP à la Seconde.</li>
+                <li>Original de l'extrait d'état civil et 2 photocopies.</li>
+                <li>Photocopie du passeport pour les élèves de nationalité étrangère.</li>
+                <li>Fiche médicale disponible au Collège ou téléchargeable en ligne.</li>
+                <li>Attestation de bonne conduite de la dernière école fréquentée, portant le numéro d'inscription de l'élève au ministère de l'Éducation nationale.</li>
+                <li>Dernier livret scolaire.</li>
+                <li>Attestation de dispense si l'élève ne suit pas le programme libanais.</li>
+                <li>En Seconde : certificat du brevet ou photocopie légalisée.</li>
+            </ul>
+            <p class="note"><strong>N.B.</strong> Tout dossier incomplet ne pourra pas être étudié.</p>
+
+            <!-- SECTION 5 -->
+            <div class="section-title">05 / DÉCLARATION</div>
+            <div class="section-subtitle">Votre déclaration</div>
+
+            <div class="subsection-header">11 Identité du déclarant</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nom <span class="required">*</span></label>
+                    <input type="text" name="declarant_nom">
+                </div>
+                <div class="form-group">
+                    <label>Prénom <span class="required">*</span></label>
+                    <input type="text" name="declarant_prenom">
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label>Qualité / lien avec l'enfant (père, mère, responsable légal, autre : préciser) <span class="required">*</span></label>
+                <input type="text" name="declarant_lien">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Courrier électronique <span class="required">*</span></label>
+                    <input type="email" name="declarant_email">
+                </div>
+                <div class="form-group">
+                    <label>Date de déclaration <span class="required">*</span></label>
+                    <input type="date" name="date_declaration" id="date_declaration" value="2026-09-12">
+                </div>
+            </div>
+
+            <div class="subsection-header">12 Attestation sur l'honneur</div>
+            
+            <p class="declaration-text">Je soussigné(e), identifié(e) ci-dessus, atteste sur l'honneur que les informations communiquées dans cette demande d'admission sont exactes, complètes et sincères, à ma connaissance, et que je suis habilité(e) à les transmettre concernant cet enfant.</p>
+            <p class="declaration-text">Je m'engage à signaler au Collège toute modification de ces informations et à fournir les justificatifs nécessaires à l'étude du dossier.</p>
+            <p class="declaration-text">Je reconnais être responsable de l'exactitude des renseignements transmis.</p>
+
+            <div class="checkbox-group" style="margin-bottom: 20px;">
+                <label><input type="checkbox" name="attestation" required> J'ai lu l'attestation ci-dessus et j'en confirme le contenu. <span class="required">*</span></label>
+            </div>
+            
+            <p class="required-note">Les champs obligatoires doivent être renseignés ; indiquez « Sans objet » dans les champs de texte si nécessaire.</p>
+
+            <button type="submit" class="btn-submit">Envoyer la demande d'admission</button>
+
+            <div class="footer-info">
+                <p>Version de test : utilisez uniquement des informations fictives.</p>
+                <p>Grand Collège : (05) 92 49 49 Fax : (05) 92 49 56 | École maternelle : (05) 45 16 84</p>
+                <p>B.P. 391 Hazmieh : info@melkart.edu.lb : www.melkart.edu.lb</p>
+            </div>
+
+        </form>
     </div>
-  </div>
-</header>
 
-<!-- ============================================================
-     MAIN CONTENT (unchanged)
-     Paste your original <main>/<section>/form blocks here.
-     ============================================================ -->
-<main id="page">
-  <h1>Demande d’admission</h1>
-  <!-- Your existing form markup goes here, unchanged -->
-</main>
+    <script>
+        // Set the date input value to today's date if not already filled (like in the screenshot)
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.getElementById('date_declaration');
+            if (dateInput && !dateInput.value) {
+                const today = new Date();
+                const yyyy = today.getFullYear();
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const dd = String(today.getDate()).padStart(2, '0');
+                dateInput.value = `${yyyy}-${mm}-${dd}`;
+            }
 
+            // Optional: Simple alert for the 'Add sibling' button to show it's interactive
+            const addButton = document.querySelector('.btn-add');
+            if (addButton) {
+                addButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert("Fonctionnalité d'ajout de frère/sœur simulée.");
+                });
+            }
+        });
+    </script>
 </body>
 </html>
