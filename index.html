@@ -1,788 +1,99 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Demande d'admission 2027-2028 - Collège Melkart</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary-purple: #6a1b9a;
-            --primary-teal: #00796b;
-            --primary-navy: #1e293b;
-            --bg-light-green: #e8f5e9;
-            --border-color: #cfd8dc;
-            --text-main: #333;
-            --text-muted: #555;
-            --input-bg: #f4f7f6;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            color: var(--text-main);
-            background-color: #ffffff;
-            line-height: 1.6;
-        }
-
-        /* --- Header & Navbar --- */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 40px;
-            border-bottom: 1px solid #eee;
-            flex-wrap: wrap;
-        }
-
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .logo-area img {
-            height: 50px; /* Placeholder for actual logos */
-            object-fit: contain;
-        }
-        
-        .logo-placeholder {
-            display: flex;
-            gap: 10px;
-        }
-        
-        .logo-placeholder div {
-            width: 60px;
-            height: 40px;
-            background-color: #ddd;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 10px;
-            color: #777;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 25px;
-            font-size: 15px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--text-main);
-        }
-
-        nav a.active {
-            color: var(--primary-purple);
-            border-bottom: 2px solid var(--primary-purple);
-            padding-bottom: 2px;
-        }
-
-        .social-icons {
-            display: flex;
-            gap: 15px;
-            margin-left: 20px;
-            color: var(--primary-navy);
-            font-size: 18px;
-        }
-
-        /* --- Hero Banner --- */
-        .hero-banner {
-            height: 80px;
-            background: linear-gradient(to right, #e0f2e9, #ffffff, #e0f2e9);
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            padding-right: 40px;
-        }
-
-        .pause-btn {
-            background-color: #888;
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-
-        /* --- Main Container --- */
-        .container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        /* --- Form Header --- */
-        .form-header {
-            margin-bottom: 40px;
-        }
-
-        .form-header img {
-            height: 80px;
-            margin-bottom: 20px;
-        }
-        
-        .form-header h1 {
-            font-size: 42px;
-            font-weight: 300;
-            color: var(--primary-purple);
-            margin-bottom: 10px;
-        }
-
-        /* --- Form Sections --- */
-        .section-title {
-            color: var(--primary-teal);
-            font-weight: 600;
-            margin-top: 40px;
-            margin-bottom: 5px;
-            font-size: 16px;
-        }
-
-        .section-subtitle {
-            color: var(--primary-purple);
-            font-size: 32px;
-            font-weight: 300;
-            margin-bottom: 15px;
-        }
-
-        .section-desc {
-            font-size: 15px;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
-
-        .subsection-header {
-            background-color: var(--bg-light-green);
-            padding: 10px 15px;
-            font-size: 18px;
-            color: var(--text-muted);
-            margin: 25px 0 20px 0;
-            border-radius: 3px;
-        }
-
-        .required-note {
-            font-size: 14px;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
-
-        /* --- Form Grids --- */
-        .form-row {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-
-        .form-group {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .form-group label {
-            font-size: 15px;
-            margin-bottom: 8px;
-            color: var(--text-main);
-        }
-
-        .required {
-            color: #d32f2f;
-        }
-
-        /* --- Inputs --- */
-        input[type="text"],
-        input[type="date"],
-        input[type="email"],
-        input[type="tel"],
-        textarea {
-            padding: 12px;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            font-size: 15px;
-            background-color: var(--input-bg);
-            width: 100%;
-            outline: none;
-        }
-
-        input:focus, textarea:focus {
-            border-color: var(--primary-teal);
-            background-color: #fff;
-        }
-
-        /* --- Radio & Checkboxes --- */
-        .radio-group, .checkbox-group {
-            display: flex;
-            gap: 20px;
-            align-items: center;
-            border: 1px solid var(--border-color);
-            padding: 15px;
-            border-radius: 4px;
-            background-color: #fff;
-        }
-
-        .checkbox-group {
-            border: none;
-            padding: 0;
-            background: transparent;
-        }
-
-        .radio-group label, .checkbox-group label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 15px;
-            cursor: pointer;
-            margin-bottom: 0;
-        }
-
-        /* --- Tables --- */
-        .form-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 20px;
-        }
-
-        .form-table th, .form-table td {
-            border: 1px solid var(--border-color);
-            padding: 15px;
-            text-align: left;
-        }
-
-        .form-table th {
-            background-color: var(--primary-navy);
-            color: white;
-            font-weight: 500;
-            font-size: 15px;
-        }
-
-        .form-table td {
-            background-color: var(--input-bg);
-        }
-
-        .form-table td label {
-            font-size: 15px;
-            color: var(--text-main);
-            display: block;
-        }
-
-        .form-table td input {
-            background-color: #fff;
-            border: 1px solid var(--border-color);
-        }
-        
-        .form-table td:first-child {
-            background-color: #fff;
-        }
-
-        /* --- Buttons & Lists --- */
-        .btn-add {
-            background-color: var(--primary-navy);
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 15px;
-            margin-top: 10px;
-        }
-
-        .btn-submit {
-            background-color: var(--primary-navy);
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: 600;
-            margin-top: 20px;
-            width: 250px;
-        }
-
-        /* --- Lists (Documents) --- */
-        .document-list {
-            margin-left: 20px;
-            margin-bottom: 20px;
-            font-size: 15px;
-        }
-
-        .document-list li {
-            margin-bottom: 8px;
-        }
-
-        .note {
-            font-size: 15px;
-            margin-bottom: 20px;
-        }
-
-        .declaration-text {
-            font-size: 15px;
-            margin-bottom: 15px;
-        }
-
-        .footer-info {
-            font-size: 14px;
-            color: var(--text-muted);
-            margin-top: 30px;
-            line-height: 1.8;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .form-row {
-                flex-direction: column;
-                gap: 15px;
-            }
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
-            nav {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            .form-header h1 {
-                font-size: 32px;
-            }
-        }
-    </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Melkart Form Studio</title>
+<style>
+:root{--navy:#173b59;--green:#8dbb78;--ink:#253746;--muted:#738191;--line:#e3e9ef;--bg:#f4f7fa;--white:#fff;--shadow:0 12px 35px rgba(24,54,78,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.top{height:72px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1300px)/2));box-shadow:0 3px 12px #102c421c}.brand{font-size:17px;font-weight:800;letter-spacing:1.3px}.subbrand{font-size:11px;color:#d2e0e9;margin-top:4px}.topright{font-size:12px;color:#dbe6ed}.wrap{max-width:1300px;margin:28px auto;padding:0 22px}.intro{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:23px}.intro h1{font-size:27px;color:var(--navy);margin:0 0 6px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--navy);color:#fff;font-weight:700}.btn:hover{filter:brightness(1.08)}.btn.green{background:#648d55}.btn.soft{background:#edf2f6;color:var(--navy)}.btn.red{background:#fff0ef;color:#a33b36}.btn.small{padding:7px 10px;font-size:12px}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px}.side,.panel,.stat,.formcanvas{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.side{padding:13px;height:max-content;position:sticky;top:16px}.nav{padding:12px;border-radius:9px;color:#5e6d7a;font-size:14px;cursor:pointer;margin:3px 0}.nav.active{background:#edf3f7;color:var(--navy);font-weight:700}.sidehint{margin:16px 7px 5px;padding:12px;background:#f7f9fb;border-radius:10px;font-size:11px;color:#738191;line-height:1.5}.main{min-width:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:18px}.stat{padding:17px}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;color:var(--navy);font-size:23px;margin-top:6px}.panel{padding:20px;margin-bottom:18px}.panel h2{font-size:17px;color:var(--navy);margin:0 0 16px}.buildergrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:18px}.label{display:block;font-size:12px;font-weight:700;color:#4b5b69;margin:13px 0 7px}.field{width:100%;padding:11px 12px;border:1px solid #d9e1e8;border-radius:8px;background:#fff;color:var(--ink);outline:none}.field:focus{border-color:#88a9bf;box-shadow:0 0 0 3px #dce9f1}.fieldarea{min-height:80px;resize:vertical}.qcard{border:1px solid var(--line);border-radius:11px;padding:14px;margin:12px 0;background:#fff}.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{font-size:10px;letter-spacing:.3px;padding:5px 8px;background:#edf3f7;color:var(--navy);border-radius:20px}.qtools{display:flex;gap:6px}.qtitle{font-size:13px;font-weight:700;margin:11px 0 7px}.types{display:flex;flex-wrap:wrap;gap:7px}.typebtn{background:#f3f6f8;border:1px solid #e5ebef;border-radius:8px;padding:8px 10px;color:#44596a;font-size:11px}.typebtn:hover{border-color:#91acbf;background:#edf4f8}.previewhead{padding:22px;background:var(--navy);color:#fff;border-radius:11px;margin-bottom:18px}.previewhead h2{font-size:22px;color:#fff;margin:0 0 8px}.previewhead p{margin:0;color:#d9e5ed;font-size:13px;line-height:1.5}.previewq{margin:16px 0}.previewq label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}.required{color:#b34840}.choice{display:block;margin:9px 0;font-size:13px}.previewimg{max-width:100%;max-height:180px;object-fit:contain;display:block;margin:12px 0;border-radius:8px}.empty{padding:26px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed #d4dee6;border-radius:10px}.notice{padding:12px 14px;border-radius:9px;background:#fff8e8;color:#765e2d;border:1px solid #f0dfb9;font-size:12px;line-height:1.55;margin:12px 0}.success{background:#eef7ec;color:#466d3d;border:1px solid #d7e9d0;padding:10px;border-radius:8px;font-size:12px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.hidden{display:none!important}.responseitem{border-bottom:1px solid var(--line);padding:12px 0;font-size:13px}.responseitem:last-child{border:0}.public{max-width:760px;margin:35px auto;padding:0 15px}.publicbox{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:var(--shadow)}.publichero{background:var(--navy);color:white;padding:27px}.publichero h1{font-size:25px;margin:0 0 8px}.publicbody{padding:25px}.footer{text-align:center;color:#9aa5ae;font-size:11px;padding:22px}.back{color:#fff;text-decoration:none;font-size:12px}.smallmuted{font-size:11px;color:var(--muted)}@media(max-width:900px){.buildergrid{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto}.nav{white-space:nowrap}.sidehint{display:none}}@media(max-width:600px){.wrap{padding:0 12px;margin:18px auto}.top{padding:0 14px}.topright{display:none}.intro{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.panel{padding:15px}.publicbody{padding:17px}}
+</style>
 </head>
 <body>
-
-    <!-- Header Section -->
-    <header>
-        <div class="logo-area">
-            <!-- Note: In a real scenario, use actual image tags <img src="..."> -->
-            <div class="logo-placeholder">
-                <div>Logo Melkart</div>
-                <div>AEFE</div>
-                <div>Homologation</div>
-                <div>EF3D</div>
-            </div>
-        </div>
-        <nav>
-            <a href="#" class="active">L'établissement</a>
-            <a href="#">Les Cycles</a>
-            <a href="#">Informations Pratiques</a>
-            <div class="social-icons">
-                <i class="fab fa-facebook-f"></i>
-                <i class="fab fa-instagram"></i>
-                <i class="fab fa-linkedin-in"></i>
-                <i class="fab fa-youtube"></i>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Hero Banner -->
-    <div class="hero-banner">
-        <button class="pause-btn"><i class="fas fa-pause"></i></button>
+<header class="top"><div><div class="brand">MELKART FORM STUDIO</div><div class="subbrand">Create · Publish · Manage</div></div><div class="topright">INDEPENDENT FORM BUILDER&nbsp;&nbsp; • &nbsp;&nbsp;ADMIN WORKSPACE</div></header>
+<div id="adminView" class="wrap">
+ <div class="intro"><div><h1>Your forms, your rules.</h1><div class="muted">Create beautiful forms, preview them instantly and prepare them for publishing.</div></div><button class="btn" id="newFormBtn">＋ Create new form</button></div>
+ <div class="stats"><div class="stat"><span>Current form</span><strong id="statTitle">Untitled form</strong></div><div class="stat"><span>Questions</span><strong id="statQuestions">0</strong></div><div class="stat"><span>Saved responses on this device</span><strong id="statResponses">0</strong></div></div>
+ <div class="layout">
+  <aside class="side">
+   <div class="nav active" data-tab="builder">✎ &nbsp; Form builder</div><div class="nav" data-tab="settings">⚙ &nbsp; Form settings</div><div class="nav" data-tab="responses">▤ &nbsp; Responses</div>
+   <div class="sidehint"><b>Private workspace</b><br>Drafts and demo responses are saved in this browser. Connect a secure backend before collecting real registrations.</div>
+  </aside>
+  <main class="main">
+   <section id="builderTab">
+    <div class="buildergrid">
+     <div class="panel">
+      <div class="toolbar"><h2>Build your form</h2><span class="pill">EDITOR</span></div>
+      <label class="label">Form title</label><input id="formTitle" class="field" placeholder="e.g. School trip registration">
+      <label class="label">Introduction / description</label><textarea id="formDescription" class="field fieldarea" placeholder="Explain what this form is for..."></textarea>
+      <label class="label">Header image</label><input id="headerImage" type="file" class="field" accept="image/*"><div id="headerImagePreview"></div>
+      <div class="toolbar" style="margin-top:22px"><h2 style="margin:0">Questions</h2><span class="smallmuted">Add, edit or reorder questions</span></div>
+      <div id="questionList"></div>
+      <label class="label">Add a question</label><div class="types" id="addTypes"></div>
+     </div>
+     <div class="panel">
+      <div class="toolbar"><h2>Live preview</h2><span class="pill">RESPONDENT VIEW</span></div>
+      <div id="preview"></div>
+     </div>
     </div>
-
-    <!-- Main Form Container -->
-    <div class="container">
-        
-        <div class="form-header">
-            <!-- Placeholder for the big logo in the form -->
-            <div style="width: 200px; height: 100px; background-color: #f0f0f0; display: flex; align-items: center; justify-content: center; border: 1px solid #ccc;">College Melkart Logo</div>
-            <h1 style="margin-top: 20px;">Demande d'admission 2027-2028</h1>
-            <p>Louaïzé · Hazmieh</p>
-        </div>
-
-        <form action="#" method="POST">
-            
-            <p class="required-note">Les champs marqués d'un astérisque (*) sont obligatoires. Si une rubrique ne vous concerne pas, indiquez « Sans objet » dans les champs de texte.</p>
-
-            <!-- SECTION 1 -->
-            <div class="section-title">01 / VOTRE ENFANT</div>
-            <div class="section-subtitle">Faisons connaissance</div>
-            <p class="section-desc">Informations personnelles, scolarité et famille.</p>
-
-            <div class="subsection-header">01 Informations personnelles</div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Nom <span class="required">*</span></label>
-                    <input type="text" name="nom_enfant">
-                </div>
-                <div class="form-group">
-                    <label>Prénom <span class="required">*</span></label>
-                    <input type="text" name="prenom_enfant">
-                </div>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Lieu de naissance <span class="required">*</span></label>
-                    <input type="text" name="lieu_naissance">
-                </div>
-                <div class="form-group">
-                    <label>Date de naissance <span class="required">*</span></label>
-                    <input type="date" name="date_naissance">
-                </div>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Nationalité <span class="required">*</span></label>
-                    <input type="text" name="nationalite">
-                </div>
-                <div class="form-group">
-                    <label>Autre nationalité <span class="required">*</span></label>
-                    <input type="text" name="autre_nationalite">
-                </div>
-            </div>
-
-            <div class="form-row" style="margin-top: 20px;">
-                <div class="form-group">
-                    <label>Numéro et lieu du registre d'état civil <span class="required">*</span></label>
-                    <input type="text" name="registre_etat_civil">
-                </div>
-            </div>
-
-            <div class="form-group" style="margin-bottom: 20px;">
-                <label>Sexe <span class="required">*</span></label>
-                <div class="radio-group">
-                    <label><input type="radio" name="sexe" value="M"> M</label>
-                    <label><input type="radio" name="sexe" value="F"> F</label>
-                </div>
-            </div>
-
-            <div class="form-group" style="margin-bottom: 20px;">
-                <label>Classe demandée pour l'année scolaire 2027-2028 <span class="required">*</span></label>
-                <input type="text" name="classe_demandee">
-            </div>
-
-            <div class="form-group" style="margin-bottom: 20px;">
-                <label>Situation familiale (le cas échéant)</label>
-                <div class="checkbox-group">
-                    <label><input type="checkbox" name="situation" value="orphelin_pere"> Orphelin de père</label>
-                    <label><input type="checkbox" name="situation" value="orphelin_mere"> Orphelin de mère</label>
-                    <label><input type="checkbox" name="situation" value="parents_divorces"> Parents divorcés</label>
-                </div>
-            </div>
-
-            <div class="subsection-header">02 Établissement scolaire ou garderie fréquenté(e)</div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Nom de l'établissement ou de la garderie <span class="required">*</span></label>
-                    <input type="text" name="etablissement_actuel">
-                </div>
-                <div class="form-group">
-                    <label>Classe fréquentée <span class="required">*</span></label>
-                    <input type="text" name="classe_frequentee">
-                </div>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group" style="max-width: 48%;">
-                    <label>Année scolaire <span class="required">*</span></label>
-                    <input type="text" name="annee_scolaire_actuelle">
-                </div>
-            </div>
-
-            <p class="required-note" style="margin-top: 30px;">Les champs signalés par un astérisque sont obligatoires. Pour une liste vide, indiquez « Aucun ».</p>
-
-            <!-- SECTION 2 -->
-            <div class="section-title">02 / ACCOMPAGNEMENT ET DOSSIER</div>
-            <div class="section-subtitle">Bien accueillir votre enfant</div>
-
-            <div class="subsection-header">03 Apprentissage et accompagnement</div>
-            <p class="section-desc">Ces informations nous permettront de mieux comprendre les besoins de votre enfant.</p>
-
-            <div class="form-group" style="margin-bottom: 20px;">
-                <label>Votre enfant rencontre-t-il des difficultés d'apprentissage ? <span class="required">*</span></label>
-                <div class="radio-group">
-                    <label><input type="radio" name="difficultes" value="oui"> Oui</label>
-                    <label><input type="radio" name="difficultes" value="non"> Non</label>
-                </div>
-            </div>
-
-            <div class="form-group" style="margin-bottom: 20px;">
-                <label>Votre enfant bénéficie-t-il actuellement d'un suivi spécialisé ? <span class="required">*</span></label>
-                <div class="radio-group">
-                    <label><input type="radio" name="suivi_specialise" value="oui"> Oui</label>
-                    <label><input type="radio" name="suivi_specialise" value="non"> Non</label>
-                </div>
-            </div>
-            <p class="section-desc">Psychologue, orthopédagogue, orthophoniste, psychomotricien(ne), autre spécialiste.</p>
-
-            <!-- SECTION 3 -->
-            <div class="section-title">03 / VOTRE FAMILLE</div>
-            <div class="section-subtitle">Les coordonnées de la famille</div>
-
-            <div class="subsection-header">04 Adresse permanente</div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Ville <span class="required">*</span></label>
-                    <input type="text" name="ville">
-                </div>
-                <div class="form-group">
-                    <label>Rue <span class="required">*</span></label>
-                    <input type="text" name="rue">
-                </div>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Immeuble <span class="required">*</span></label>
-                    <input type="text" name="immeuble">
-                </div>
-                <div class="form-group">
-                    <label>Téléphone domicile <span class="required">*</span></label>
-                    <input type="tel" name="tel_domicile">
-                </div>
-            </div>
-
-            <div class="subsection-header">05 Frères et sœurs</div>
-            
-            <div class="checkbox-group" style="margin-bottom: 20px;">
-                <label><input type="checkbox" name="aucun_frere"> Aucun frère ou sœur</label>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Prénom <span class="required">*</span></label>
-                    <input type="text" name="frere_prenom">
-                </div>
-                <div class="form-group">
-                    <label>Date de naissance <span class="required">*</span></label>
-                    <input type="date" name="frere_ddn">
-                </div>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Classe <span class="required">*</span></label>
-                    <input type="text" name="frere_classe">
-                </div>
-                <div class="form-group">
-                    <label>Établissement scolaire <span class="required">*</span></label>
-                    <input type="text" name="frere_ecole">
-                </div>
-            </div>
-
-            <button type="button" class="btn-add">Ajouter un frère ou une sœur</button>
-
-            <div class="subsection-header" style="margin-top: 30px;">06 Parents : identité et coordonnées</div>
-
-            <table class="form-table">
-                <thead>
-                    <tr>
-                        <th>Renseignements</th>
-                        <th>Père</th>
-                        <th>Mère</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><label>Prénom(s) / nom <span class="required">*</span></label></td>
-                        <td><label style="margin-bottom:5px; font-size:13px; color:#666;">Prénom et nom</label><input type="text" name="pere_nom"></td>
-                        <td><label style="margin-bottom:5px; font-size:13px; color:#666;">Prénom et nom de jeune fille</label><input type="text" name="mere_nom"></td>
-                    </tr>
-                    <tr>
-                        <td><label>Téléphone portable <span class="required">*</span></label></td>
-                        <td><input type="tel" name="pere_tel"></td>
-                        <td><input type="tel" name="mere_tel"></td>
-                    </tr>
-                    <tr>
-                        <td><label>Courrier électronique <span class="required">*</span></label></td>
-                        <td><input type="email" name="pere_email"></td>
-                        <td><input type="email" name="mere_email"></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <!-- SECTION 4 -->
-            <div class="section-title">04 / VOTRE FAMILLE</div>
-            <div class="section-subtitle">Parents et projet d'inscription</div>
-
-            <div class="subsection-header">07 Parcours scolaire et universitaire des parents</div>
-            <table class="form-table">
-                <thead>
-                    <tr>
-                        <th>Renseignements</th>
-                        <th>Père</th>
-                        <th>Mère</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><label>Dernier établissement scolaire fréquenté <span class="required">*</span></label></td>
-                        <td><input type="text" name="pere_ecole"></td>
-                        <td><input type="text" name="mere_ecole"></td>
-                    </tr>
-                    <tr>
-                        <td><label>Dernière université fréquentée <span class="required">*</span></label></td>
-                        <td><input type="text" name="pere_univ"></td>
-                        <td><input type="text" name="mere_univ"></td>
-                    </tr>
-                    <tr>
-                        <td><label>Dernier diplôme obtenu <span class="required">*</span></label></td>
-                        <td><input type="text" name="pere_diplome"></td>
-                        <td><input type="text" name="mere_diplome"></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <div class="subsection-header">08 Informations sur les parents</div>
-            <table class="form-table">
-                <thead>
-                    <tr>
-                        <th>Renseignements</th>
-                        <th>Père</th>
-                        <th>Mère</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><label>Profession <span class="required">*</span></label></td>
-                        <td><input type="text" name="pere_profession"></td>
-                        <td><input type="text" name="mere_profession"></td>
-                    </tr>
-                    <tr>
-                        <td><label>Nom de la société <span class="required">*</span></label></td>
-                        <td><input type="text" name="pere_societe"></td>
-                        <td><input type="text" name="mere_societe"></td>
-                    </tr>
-                    <tr>
-                        <td><label>Département <span class="required">*</span></label></td>
-                        <td><input type="text" name="pere_dept"></td>
-                        <td><input type="text" name="mere_dept"></td>
-                    </tr>
-                    <tr>
-                        <td><label>Poste occupé <span class="required">*</span></label></td>
-                        <td><input type="text" name="pere_poste"></td>
-                        <td><input type="text" name="mere_poste"></td>
-                    </tr>
-                    <tr>
-                        <td><label>Domaine d'activité (à détailler) <span class="required">*</span></label></td>
-                        <td><input type="text" name="pere_domaine"></td>
-                        <td><input type="text" name="mere_domaine"></td>
-                    </tr>
-                    <tr>
-                        <td><label>Adresse de travail <span class="required">*</span></label></td>
-                        <td><input type="text" name="pere_adresse_travail"></td>
-                        <td><input type="text" name="mere_adresse_travail"></td>
-                    </tr>
-                    <tr>
-                        <td><label>Téléphone bureau <span class="required">*</span></label></td>
-                        <td><input type="tel" name="pere_tel_bureau"></td>
-                        <td><input type="tel" name="mere_tel_bureau"></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <div class="subsection-header">09 Votre motivation</div>
-            <div class="form-group" style="margin-bottom: 20px;">
-                <label>Précisez votre motivation personnelle dans le choix de notre établissement. <span class="required">*</span></label>
-                <textarea rows="5" name="motivation"></textarea>
-            </div>
-
-            <div class="subsection-header">10 Documents à transmettre par courriel</div>
-            <p class="section-desc">Merci de transmettre les documents suivants à <strong>admissions@melkart.edu.lb</strong>.</p>
-            <ul class="document-list">
-                <li>Photos passeport récentes : 3 en maternelle, 1 du CP à la Seconde.</li>
-                <li>Original de l'extrait d'état civil et 2 photocopies.</li>
-                <li>Photocopie du passeport pour les élèves de nationalité étrangère.</li>
-                <li>Fiche médicale disponible au Collège ou téléchargeable en ligne.</li>
-                <li>Attestation de bonne conduite de la dernière école fréquentée, portant le numéro d'inscription de l'élève au ministère de l'Éducation nationale.</li>
-                <li>Dernier livret scolaire.</li>
-                <li>Attestation de dispense si l'élève ne suit pas le programme libanais.</li>
-                <li>En Seconde : certificat du brevet ou photocopie légalisée.</li>
-            </ul>
-            <p class="note"><strong>N.B.</strong> Tout dossier incomplet ne pourra pas être étudié.</p>
-
-            <!-- SECTION 5 -->
-            <div class="section-title">05 / DÉCLARATION</div>
-            <div class="section-subtitle">Votre déclaration</div>
-
-            <div class="subsection-header">11 Identité du déclarant</div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Nom <span class="required">*</span></label>
-                    <input type="text" name="declarant_nom">
-                </div>
-                <div class="form-group">
-                    <label>Prénom <span class="required">*</span></label>
-                    <input type="text" name="declarant_prenom">
-                </div>
-            </div>
-
-            <div class="form-group" style="margin-bottom: 20px;">
-                <label>Qualité / lien avec l'enfant (père, mère, responsable légal, autre : préciser) <span class="required">*</span></label>
-                <input type="text" name="declarant_lien">
-            </div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Courrier électronique <span class="required">*</span></label>
-                    <input type="email" name="declarant_email">
-                </div>
-                <div class="form-group">
-                    <label>Date de déclaration <span class="required">*</span></label>
-                    <input type="date" name="date_declaration" id="date_declaration" value="2026-09-12">
-                </div>
-            </div>
-
-            <div class="subsection-header">12 Attestation sur l'honneur</div>
-            
-            <p class="declaration-text">Je soussigné(e), identifié(e) ci-dessus, atteste sur l'honneur que les informations communiquées dans cette demande d'admission sont exactes, complètes et sincères, à ma connaissance, et que je suis habilité(e) à les transmettre concernant cet enfant.</p>
-            <p class="declaration-text">Je m'engage à signaler au Collège toute modification de ces informations et à fournir les justificatifs nécessaires à l'étude du dossier.</p>
-            <p class="declaration-text">Je reconnais être responsable de l'exactitude des renseignements transmis.</p>
-
-            <div class="checkbox-group" style="margin-bottom: 20px;">
-                <label><input type="checkbox" name="attestation" required> J'ai lu l'attestation ci-dessus et j'en confirme le contenu. <span class="required">*</span></label>
-            </div>
-            
-            <p class="required-note">Les champs obligatoires doivent être renseignés ; indiquez « Sans objet » dans les champs de texte si nécessaire.</p>
-
-            <button type="submit" class="btn-submit">Envoyer la demande d'admission</button>
-
-            <div class="footer-info">
-                <p>Version de test : utilisez uniquement des informations fictives.</p>
-                <p>Grand Collège : (05) 92 49 49 Fax : (05) 92 49 56 | École maternelle : (05) 45 16 84</p>
-                <p>B.P. 391 Hazmieh : info@melkart.edu.lb : www.melkart.edu.lb</p>
-            </div>
-
-        </form>
-    </div>
-
-    <script>
-        // Set the date input value to today's date if not already filled (like in the screenshot)
-        document.addEventListener('DOMContentLoaded', function() {
-            const dateInput = document.getElementById('date_declaration');
-            if (dateInput && !dateInput.value) {
-                const today = new Date();
-                const yyyy = today.getFullYear();
-                const mm = String(today.getMonth() + 1).padStart(2, '0');
-                const dd = String(today.getDate()).padStart(2, '0');
-                dateInput.value = `${yyyy}-${mm}-${dd}`;
-            }
-
-            // Optional: Simple alert for the 'Add sibling' button to show it's interactive
-            const addButton = document.querySelector('.btn-add');
-            if (addButton) {
-                addButton.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    alert("Fonctionnalité d'ajout de frère/sœur simulée.");
-                });
-            }
-        });
-    </script>
-</body>
-</html>
+   </section>
+   <section id="settingsTab" class="panel hidden">
+    <h2>Form settings</h2><label class="label">Public form address (slug)</label><input id="slug" class="field" placeholder="my-registration-form">
+    <label class="label">Theme color</label><input id="accent" type="color" value="#173b59" class="field" style="height:44px;padding:4px">
+    <label class="label">Payment method</label><select id="paymentMode" class="field"><option value="none">No payment required</option><option value="link">External payment link</option><option value="gateway">Integrated payment gateway (Areeba)</option></select>
+    <div id="paymentLinkFields" class="hidden"><label class="label">Payment URL</label><input id="paymentUrl" class="field" placeholder="https://your-payment-provider/checkout"><label class="label">Payment amount (optional)</label><input id="paymentAmount" class="field" type="number" min="0" step="0.01" placeholder="e.g. 50"><label class="label">Currency</label><select id="currency" class="field"><option>USD</option><option>LBP</option></select></div>
+    <label class="label">Administrator notification email</label><input id="adminEmail" class="field" type="email" placeholder="registrations@example.com">
+    <div class="notice">Email delivery and integrated payment processing require server-side services and merchant credentials. This HTML version stores settings locally and does not send emails or charge cards by itself.</div>
+    <button class="btn" id="saveSettings">Save settings</button>
+   </section>
+   <section id="responsesTab" class="panel hidden"><div class="toolbar"><h2>Responses</h2><button class="btn soft small" id="exportCsv">Export CSV</button></div><div class="notice">These are demo responses submitted in this browser only. For real submissions from parents' phones and computers, connect the secure database backend.</div><div id="responseList"></div></section>
+   <div class="toolbar" style="margin:8px 0 30px"><span id="saveStatus" class="smallmuted">Changes are saved locally when you click Save draft.</span><div class="formrow"><button class="btn soft" id="saveBtn">Save draft</button><button class="btn green" id="publishBtn">Preview public form ↗</button></div></div>
+  </main>
+ </div>
+ <div class="footer">Melkart Form Studio · HTML prototype</div>
+</div>
+<div id="publicView" class="public hidden"><div class="toolbar" style="margin-bottom:14px"><button class="btn soft small" id="backAdmin">← Back to editor</button><span class="smallmuted">PUBLIC FORM PREVIEW</span></div><div class="publicbox"><div id="publicHero" class="publichero"></div><div id="publicBody" class="publicbody"></div></div><div class="footer">Thank you for your response.</div></div>
+<script>
+const TYPES=[["short","Short answer"],["long","Long answer"],["email","Email"],["phone","Phone"],["number","Number"],["date","Date"],["choice","Multiple choice"],["dropdown","Dropdown"],["checkbox","Checkboxes"],["file","File upload"]];
+const fresh=()=>({title:"New registration form",description:"Please complete the information below. Fields marked with * are required.",slug:"new-registration-form",accent:"#173b59",headerImage:"",adminEmail:"",paymentMode:"none",paymentUrl:"",paymentAmount:"",currency:"USD",fields:[],responses:[]});
+let form=fresh(),activeTab="builder";
+const $=id=>document.getElementById(id);
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function save(){localStorage.setItem("melkartStudioForm",JSON.stringify(form));$("saveStatus").textContent="Saved on this device · "+new Date().toLocaleTimeString();updateStats();}
+function load(){try{const x=JSON.parse(localStorage.getItem("melkartStudioForm"));if(x)form={...fresh(),...x}}catch{}}
+function updateStats(){$("statTitle").textContent=form.title||"Untitled form";$("statQuestions").textContent=form.fields.length;$("statResponses").textContent=form.responses.length;}
+function showTab(tab){activeTab=tab;document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.tab===tab));["builder","settings","responses"].forEach(t=>$(t+"Tab").classList.toggle("hidden",t!==tab));if(tab==="responses")renderResponses();}
+function renderTypes(){$("addTypes").innerHTML=TYPES.map(([v,l])=>`<button class="typebtn" data-add="${v}">＋ ${l}</button>`).join("");}
+function addField(type){form.fields.push({id:crypto.randomUUID(),type,label:"Untitled question",required:false,options:["Option 1","Option 2"],image:""});renderAll();}
+function renderQuestions(){$("questionList").innerHTML=form.fields.length?form.fields.map((f,i)=>`<div class="qcard" data-id="${f.id}"><div class="qhead"><span class="pill">QUESTION ${i+1} · ${TYPES.find(t=>t[0]===f.type)?.[1]}</span><div class="qtools"><button class="btn soft small" data-up="${f.id}" title="Move up">↑</button><button class="btn soft small" data-down="${f.id}" title="Move down">↓</button><button class="btn red small" data-del="${f.id}">Delete</button></div></div><label class="label">Question text</label><input class="field" data-prop="label" data-id="${f.id}" value="${escapeHtml(f.label)}"><div class="formrow" style="margin-top:10px"><label class="smallmuted"><input type="checkbox" data-required="${f.id}" ${f.required?"checked":""}> Required</label><select class="field" style="width:auto;min-width:140px" data-type="${f.id}">${TYPES.map(([v,l])=>`<option value="${v}" ${v===f.type?"selected":""}>${l}</option>`).join("")}</select></div>${["choice","dropdown","checkbox"].includes(f.type)?`<label class="label">Options (separate with commas)</label><input class="field" data-options="${f.id}" value="${escapeHtml((f.options||[]).join(", "))}">`:""}<label class="label">Question help text (optional)</label><input class="field" data-prop="help" data-id="${f.id}" value="${escapeHtml(f.help||"")}" placeholder="Additional instructions"></div>`).join(""):'<div class="empty">No questions yet. Choose a question type below to begin.</div>'; }
+function fieldMarkup(f,disabled=false){let req=f.required?' <span class="required">*</span>':'';let id="ans_"+f.id;let common=`id="${id}" class="field" ${disabled?"disabled":""} ${f.required?'required':''}`;
+let input=f.type==="long"?`<textarea ${common} rows="3" placeholder="Your answer"></textarea>`:
+f.type==="choice"||f.type==="checkbox"?`<div>${(f.options||[]).map((o,i)=>`<label class="choice"><input type="${f.type==="choice"?"radio":"checkbox"}" name="${id}" value="${escapeHtml(o)}" ${disabled?"disabled":""}> ${escapeHtml(o)}</label>`).join("")}</div>`:
+f.type==="dropdown"?`<select ${common}><option value="">Select an option</option>${(f.options||[]).map(o=>`<option>${escapeHtml(o)}</option>`).join("")}</select>`:
+`<input ${common} type="${f.type==="short"?"text":f.type==="file"?"file":f.type}" placeholder="${f.type==="file"?"Choose a file":"Your answer"}">`;
+return `<div class="previewq"><label for="${id}">${escapeHtml(f.label)}${req}</label>${f.help?`<div class="smallmuted" style="margin:-3px 0 8px">${escapeHtml(f.help)}</div>`:""}${input}</div>`;}
+function renderPreview(){let image=form.headerImage?`<img class="previewimg" src="${form.headerImage}" alt="Form header image">`:"";$("preview").innerHTML=`<div class="previewhead" style="background:${form.accent}">${image}<h2>${escapeHtml(form.title)}</h2><p>${escapeHtml(form.description)}</p></div>${form.fields.length?form.fields.map(f=>fieldMarkup(f,true)).join(""):'<div class="empty">Your questions will appear here.</div>'}<button class="btn" disabled>Submit response</button>`;}
+function renderHeaderImage(){$("headerImagePreview").innerHTML=form.headerImage?`<img src="${form.headerImage}" style="max-width:100%;max-height:100px;margin-top:8px;border-radius:8px"><button class="btn red small" id="removeImage" style="display:block;margin-top:6px">Remove image</button>`:"";}
+function syncInputs(){$("formTitle").value=form.title;$("formDescription").value=form.description;$("slug").value=form.slug;$("accent").value=form.accent;$("paymentMode").value=form.paymentMode;$("paymentUrl").value=form.paymentUrl;$("paymentAmount").value=form.paymentAmount;$("currency").value=form.currency;$("adminEmail").value=form.adminEmail;$("paymentLinkFields").classList.toggle("hidden",form.paymentMode==="none");renderHeaderImage();}
+function renderAll(){renderQuestions();renderPreview();updateStats();}
+function renderResponses(){$("responseList").innerHTML=form.responses.length?form.responses.map((r,i)=>`<div class="responseitem"><b>Response ${i+1}</b> <span class="smallmuted">${new Date(r.createdAt).toLocaleString()}</span><div>${Object.entries(r.answers).map(([k,v])=>`<div><b>${escapeHtml(k)}:</b> ${escapeHtml(v)}</div>`).join("")}</div></div>`).join(""):'<div class="empty">No responses have been submitted in this browser.</div>';}
+function openPublic(){ $("adminView").classList.add("hidden");$("publicView").classList.remove("hidden");$("publicHero").style.background=form.accent;$("publicHero").innerHTML=`${form.headerImage?`<img src="${form.headerImage}" style="max-width:100%;max-height:130px;object-fit:contain;display:block;margin-bottom:14px">`:""}<h1>${escapeHtml(form.title)}</h1><div style="font-size:13px;color:#dce7ee">${escapeHtml(form.description)}</div>`;$("publicBody").innerHTML=`<form id="realPreviewForm">${form.fields.map(f=>fieldMarkup(f)).join("")}${form.paymentMode!=="none"?`<div class="notice">A payment step is configured (${form.paymentMode==="link"?"external payment link":"integrated gateway"}). In this offline prototype, payment is not processed.</div>`:""}<button class="btn green" type="submit">Submit form</button><p class="smallmuted">Your information will be handled according to the school's privacy policy.</p></form>`; $("realPreviewForm").addEventListener("submit",submitDemo);}
+function submitDemo(e){e.preventDefault();let answers={};for(const f of form.fields){let el=document.getElementById("ans_"+f.id);let value;if(f.type==="choice"){value=document.querySelector(`input[name="ans_${f.id}"]:checked`)?.value||""}else if(f.type==="checkbox"){value=[...document.querySelectorAll(`input[name="ans_${f.id}"]:checked`)].map(x=>x.value).join(", ")}else if(f.type==="file"){value=el.files[0]?.name||""}else value=el?.value||"";if(f.required&&!value){alert("Please complete: "+f.label);el?.focus();return}answers[f.label]=value;}
+form.responses.push({createdAt:new Date().toISOString(),answers});save();$("publicBody").innerHTML='<div class="success"><b>Thank you!</b><br>Your demo response has been saved in this browser only.</div><button class="btn soft" style="margin-top:16px" onclick="location.reload()">Return to form editor</button>'; }
+function csvExport(){if(!form.responses.length){alert("There are no responses to export yet.");return}let headers=[...new Set(form.responses.flatMap(r=>Object.keys(r.answers)))];let rows=[["Submitted at",...headers],...form.responses.map(r=>[r.createdAt,...headers.map(h=>r.answers[h]||"")])];let csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download=(form.slug||"form")+"-responses.csv";a.click();URL.revokeObjectURL(a.href);}
+$("addTypes").addEventListener("click",e=>{let b=e.target.closest("[data-add]");if(b)addField(b.dataset.add)});
+$("questionList").addEventListener("input",e=>{let el=e.target,id=el.dataset.id;if(id&&el.dataset.prop){let f=form.fields.find(x=>x.id===id);f[el.dataset.prop]=el.value;renderPreview()}if(el.dataset.options){let f=form.fields.find(x=>x.id===el.dataset.options);f.options=el.value.split(",").map(x=>x.trim()).filter(Boolean);renderPreview()}});
+$("questionList").addEventListener("change",e=>{let el=e.target;if(el.dataset.required){form.fields.find(x=>x.id===el.dataset.required).required=el.checked;renderPreview()}if(el.dataset.type){form.fields.find(x=>x.id===el.dataset.type).type=el.value;renderAll()}});
+$("questionList").addEventListener("click",e=>{let el=e.target.closest("button");if(!el)return;let id=el.dataset.del||el.dataset.up||el.dataset.down;if(!id)return;let i=form.fields.findIndex(f=>f.id===id);if(el.dataset.del)form.fields.splice(i,1);else{let j=el.dataset.up?i-1:i+1;if(j>=0&&j<form.fields.length)[form.fields[i],form.fields[j]]=[form.fields[j],form.fields[i]]}renderAll()});
+$("formTitle").addEventListener("input",e=>{form.title=e.target.value;renderPreview();updateStats()});$("formDescription").addEventListener("input",e=>{form.description=e.target.value;renderPreview()});
+$("headerImage").addEventListener("change",e=>{let file=e.target.files[0];if(!file)return;if(file.size>2*1024*1024){alert("Please choose an image smaller than 2 MB.");return}let r=new FileReader();r.onload=()=>{form.headerImage=r.result;renderHeaderImage();renderPreview()};r.readAsDataURL(file)});
+$("headerImagePreview").addEventListener("click",e=>{if(e.target.id==="removeImage"){form.headerImage="";$("headerImage").value="";renderHeaderImage();renderPreview()}});
+document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>showTab(n.dataset.tab)));
+$("saveBtn").onclick=save;$("publishBtn").onclick=()=>{if(!form.title.trim()){alert("Please enter a form title.");return}save();openPublic()};
+$("newFormBtn").onclick=()=>{if(!confirm("Start a new form? Save your current draft first if you need it."))return;form=fresh();syncInputs();renderAll();save();showTab("builder")};
+$("backAdmin").onclick=()=>{$("publicView").classList.add("hidden");$("adminView").classList.remove("hidden");renderAll()};
+$("paymentMode").onchange=e=>{form.paymentMode=e.target.value;$("paymentLinkFields").classList.toggle("hidden",form.paymentMode==="none")};
+$("saveSettings").onclick=()=>{form.slug=$("slug").value;form.accent=$("accent").value;form.paymentMode=$("paymentMode").value;form.paymentUrl=$("paymentUrl").value;form.paymentAmount=$("paymentAmount").value;form.currency=$("currency").value;form.adminEmail=$("adminEmail").value;renderPreview();save();alert("Settings saved in this browser.")};
+$("exportCsv").onclick=csvExport;
+load();renderTypes();syncInputs();renderAll();
+</script>
+</body></html>
