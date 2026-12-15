@@ -45,19 +45,21 @@
     <div class="notice">Email delivery and integrated payment processing require server-side services and merchant credentials. This HTML version stores settings locally and does not send emails or charge cards by itself.</div>
     <button class="btn" id="saveSettings">Save settings</button>
    </section>
-   <section id="responsesTab" class="panel hidden"><div class="toolbar"><h2>Responses</h2><button class="btn soft small" id="exportCsv">Export CSV</button></div><div class="notice">These are demo responses submitted in this browser only. For real submissions from parents' phones and computers, connect the secure database backend.</div><div id="responseList"></div></section>
-   <div class="toolbar" style="margin:8px 0 30px"><span id="saveStatus" class="smallmuted">Changes are saved locally when you click Save draft.</span><div class="formrow"><button class="btn soft" id="saveBtn">Save draft</button><button class="btn green" id="publishBtn">Preview public form ↗</button></div></div>
+   <section id="responsesTab" class="panel hidden"><div class="toolbar"><h2>Responses</h2><button class="btn soft small" id="exportCsv">Export CSV</button></div><div class="notice">Online submissions are saved in Firebase. Preview-only test submissions remain on this device.</div><div id="responseList"></div></section>
+   <div class="toolbar" style="margin:8px 0 30px"><span id="saveStatus" class="smallmuted">Changes are saved locally when you click Save draft.</span><div class="formrow"><button class="btn soft" id="saveBtn">Save draft</button><button class="btn soft" id="previewBtn">Preview form</button><button class="btn green" id="publishOnlineBtn">Publish online ↗</button></div></div>
   </main>
  </div>
  <div class="footer">Melkart Form Studio · HTML prototype</div>
 </div>
 <div id="publicView" class="public hidden"><div class="toolbar" style="margin-bottom:14px"><button class="btn soft small" id="backAdmin">← Back to editor</button><span class="smallmuted">PUBLIC FORM PREVIEW</span></div><div class="publicbox"><div id="publicHero" class="publichero"></div><div id="publicBody" class="publicbody"></div></div><div class="footer">Thank you for your response.</div></div>
 <script type="module">
-  // Firebase SDK imports
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  import { getFirestore, doc, setDoc, getDoc, collection, addDoc, serverTimestamp }
+    from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+  import { getAuth, signInWithEmailAndPassword }
+    from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-  // Firebase project configuration
   const firebaseConfig = {
     apiKey: "AIzaSyBJ0v-XbvhpUANU1ptXbgO5-VwOBNAFQm4",
     authDomain: "pizza-resto-90250.firebaseapp.com",
@@ -68,21 +70,23 @@
     measurementId: "G-2PT1JLFN4B"
   };
 
-  // Initialize Firebase
   const app = initializeApp(firebaseConfig);
-
-  // Initialize Google Analytics (requires a supported browser environment)
   const analytics = getAnalytics(app);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
 
-  // Make the initialized Firebase app available to additional modules if needed
-  window.firebaseApp = app;
-  window.firebaseAnalytics = analytics;
+  window.firebaseReady = true;
+  window.firebaseApi = {
+    app, analytics, db, auth,
+    doc, setDoc, getDoc, collection, addDoc, serverTimestamp,
+    signInWithEmailAndPassword
+  };
 </script>
 
 <script>
 const TYPES=[["short","Short answer"],["long","Long answer"],["email","Email"],["phone","Phone"],["number","Number"],["date","Date"],["choice","Multiple choice"],["dropdown","Dropdown"],["checkbox","Checkboxes"],["file","File upload"]];
 const fresh=()=>({title:"New registration form",description:"Please complete the information below. Fields marked with * are required.",slug:"new-registration-form",accent:"#173b59",headerImage:"",adminEmail:"",paymentMode:"none",paymentUrl:"",paymentAmount:"",currency:"USD",fields:[],responses:[]});
-let form=fresh(),activeTab="builder";
+let form=fresh(),activeTab="builder",publicFormId=null;
 const $=id=>document.getElementById(id);
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function save(){localStorage.setItem("melkartStudioForm",JSON.stringify(form));$("saveStatus").textContent="Saved on this device · "+new Date().toLocaleTimeString();updateStats();}
@@ -103,9 +107,108 @@ function renderHeaderImage(){$("headerImagePreview").innerHTML=form.headerImage?
 function syncInputs(){$("formTitle").value=form.title;$("formDescription").value=form.description;$("slug").value=form.slug;$("accent").value=form.accent;$("paymentMode").value=form.paymentMode;$("paymentUrl").value=form.paymentUrl;$("paymentAmount").value=form.paymentAmount;$("currency").value=form.currency;$("adminEmail").value=form.adminEmail;$("paymentLinkFields").classList.toggle("hidden",form.paymentMode==="none");renderHeaderImage();}
 function renderAll(){renderQuestions();renderPreview();updateStats();}
 function renderResponses(){$("responseList").innerHTML=form.responses.length?form.responses.map((r,i)=>`<div class="responseitem"><b>Response ${i+1}</b> <span class="smallmuted">${new Date(r.createdAt).toLocaleString()}</span><div>${Object.entries(r.answers).map(([k,v])=>`<div><b>${escapeHtml(k)}:</b> ${escapeHtml(v)}</div>`).join("")}</div></div>`).join(""):'<div class="empty">No responses have been submitted in this browser.</div>';}
-function openPublic(){ $("adminView").classList.add("hidden");$("publicView").classList.remove("hidden");$("publicHero").style.background=form.accent;$("publicHero").innerHTML=`${form.headerImage?`<img src="${form.headerImage}" style="max-width:100%;max-height:130px;object-fit:contain;display:block;margin-bottom:14px">`:""}<h1>${escapeHtml(form.title)}</h1><div style="font-size:13px;color:#dce7ee">${escapeHtml(form.description)}</div>`;$("publicBody").innerHTML=`<form id="realPreviewForm">${form.fields.map(f=>fieldMarkup(f)).join("")}${form.paymentMode!=="none"?`<div class="notice">A payment step is configured (${form.paymentMode==="link"?"external payment link":"integrated gateway"}). In this offline prototype, payment is not processed.</div>`:""}<button class="btn green" type="submit">Submit form</button><p class="smallmuted">Your information will be handled according to the school's privacy policy.</p></form>`; $("realPreviewForm").addEventListener("submit",submitDemo);}
-function submitDemo(e){e.preventDefault();let answers={};for(const f of form.fields){let el=document.getElementById("ans_"+f.id);let value;if(f.type==="choice"){value=document.querySelector(`input[name="ans_${f.id}"]:checked`)?.value||""}else if(f.type==="checkbox"){value=[...document.querySelectorAll(`input[name="ans_${f.id}"]:checked`)].map(x=>x.value).join(", ")}else if(f.type==="file"){value=el.files[0]?.name||""}else value=el?.value||"";if(f.required&&!value){alert("Please complete: "+f.label);el?.focus();return}answers[f.label]=value;}
-form.responses.push({createdAt:new Date().toISOString(),answers});save();$("publicBody").innerHTML='<div class="success"><b>Thank you!</b><br>Your demo response has been saved in this browser only.</div><button class="btn soft" style="margin-top:16px" onclick="location.reload()">Return to form editor</button>'; }
+function openPublic(){ $("adminView").classList.add("hidden");$("publicView").classList.remove("hidden");$("publicHero").style.background=form.accent;$("publicHero").innerHTML=`${form.headerImage?`<img src="${form.headerImage}" style="max-width:100%;max-height:130px;object-fit:contain;display:block;margin-bottom:14px">`:""}<h1>${escapeHtml(form.title)}</h1><div style="font-size:13px;color:#dce7ee">${escapeHtml(form.description)}</div>`;$("publicBody").innerHTML=`<form id="realPreviewForm">${form.fields.map(f=>fieldMarkup(f)).join("")}${form.paymentMode!=="none"?`<div class="notice">A payment step is configured (${form.paymentMode==="link"?"external payment link":"integrated gateway"}). Payment processing is not connected yet.</div>`:""}<button class="btn green" type="submit">Submit form</button><p class="smallmuted">Your information will be handled according to the school's privacy policy.</p></form>`; $("realPreviewForm").addEventListener("submit",submitDemo);}
+async function submitDemo(e){
+  e.preventDefault();
+  const submitButton=e.submitter;
+  if(submitButton){submitButton.disabled=true;submitButton.textContent="Submitting...";}
+  try{
+    let answers={};
+    for(const f of form.fields){
+      let el=document.getElementById("ans_"+f.id),value;
+      if(f.type==="choice") value=document.querySelector(`input[name="ans_${f.id}"]:checked`)?.value||"";
+      else if(f.type==="checkbox") value=[...document.querySelectorAll(`input[name="ans_${f.id}"]:checked`)].map(x=>x.value).join(", ");
+      else if(f.type==="file") value=el.files[0]?.name||"";
+      else value=el?.value||"";
+      if(f.required&&!value){alert("Please complete: "+f.label);el?.focus();if(submitButton){submitButton.disabled=false;submitButton.textContent="Submit form";}return;}
+      answers[f.label]=value;
+    }
+    if(publicFormId){
+      const api=window.firebaseApi;
+      await api.addDoc(api.collection(api.db,"publishedForms",publicFormId,"responses"),{
+        answers, createdAt:api.serverTimestamp(), submittedAt:new Date().toISOString()
+      });
+      $("publicBody").innerHTML='<div class="success"><b>Thank you!</b><br>Your registration has been submitted successfully.</div>';
+    }else{
+      form.responses.push({createdAt:new Date().toISOString(),answers});
+      save();
+      $("publicBody").innerHTML='<div class="success"><b>Preview submission received.</b><br>This test response is saved in this browser only.</div><button class="btn soft" style="margin-top:16px" onclick="location.reload()">Return to form editor</button>';
+    }
+  }catch(err){
+    console.error(err);
+    alert("Could not submit the form. Check your internet connection and Firebase security rules.\\n\\n"+err.message);
+    if(submitButton){submitButton.disabled=false;submitButton.textContent="Submit form";}
+  }
+}
+async function signInAdmin(){
+  const api=window.firebaseApi;
+  if(api.auth.currentUser) return api.auth.currentUser;
+  const email=prompt("Enter the administrator email enabled in Firebase Authentication:");
+  if(!email) return null;
+  const password=prompt("Enter the administrator password:");
+  if(!password) return null;
+  const credential=await api.signInWithEmailAndPassword(api.auth,email.trim(),password);
+  return credential.user;
+}
+async function publishOnline(){
+  if(!form.title.trim()){alert("Please enter a form title before publishing.");return;}
+  if(!form.fields.length){alert("Please add at least one question before publishing.");return;}
+  const button=$("publishOnlineBtn");
+  button.disabled=true;button.textContent="Publishing...";
+  try{
+    await window.firebaseReady;
+    const api=window.firebaseApi;
+    const user=await signInAdmin();
+    if(!user){button.disabled=false;button.textContent="Publish online ↗";return;}
+    const publishedId=form.publishedId||crypto.randomUUID();
+    const publishedData={
+      title:form.title, description:form.description, slug:form.slug,
+      accent:form.accent, headerImage:form.headerImage||"", fields:form.fields,
+      paymentMode:form.paymentMode, paymentUrl:form.paymentUrl,
+      paymentAmount:form.paymentAmount, currency:form.currency,
+      published:true, updatedAt:api.serverTimestamp(), publishedBy:user.uid
+    };
+    if(new Blob([JSON.stringify(publishedData)]).size>850000){
+      throw new Error("This form is too large to publish. Please remove or reduce the header image. Firestore documents have a 1 MiB size limit.");
+    }
+    await api.setDoc(api.doc(api.db,"publishedForms",publishedId),publishedData,{merge:true});
+    form.publishedId=publishedId;
+    save();
+    const publicUrl=new URL(window.location.href);
+    publicUrl.searchParams.set("form",publishedId);
+    publicUrl.hash="";
+    $("saveStatus").textContent="Published online · "+new Date().toLocaleTimeString();
+    alert("Your form is published! Share this link with parents:\\n\\n"+publicUrl.href);
+    try{await navigator.clipboard.writeText(publicUrl.href);alert("The public link has also been copied to your clipboard.");}catch{}
+  }catch(err){
+    console.error(err);
+    alert("Publishing failed. Check Firebase Authentication, Firestore setup and security rules.\\n\\n"+err.message);
+  }finally{
+    button.disabled=false;button.textContent="Publish online ↗";
+  }
+}
+async function loadPublishedForm(id){
+  try{
+    await window.firebaseReady;
+    const api=window.firebaseApi;
+    const snap=await api.getDoc(api.doc(api.db,"publishedForms",id));
+    if(!snap.exists()||snap.data().published!==true){
+      $("adminView").classList.add("hidden");
+      $("publicView").classList.remove("hidden");
+      $("publicBody").innerHTML='<div class="notice">This form could not be found or is no longer accepting registrations.</div>';
+      return;
+    }
+    form={...fresh(),...snap.data(),responses:[]};
+    publicFormId=id;
+    $("backAdmin").classList.add("hidden");
+    openPublic();
+  }catch(err){
+    console.error(err);
+    $("adminView").classList.add("hidden");
+    $("publicView").classList.remove("hidden");
+    $("publicBody").innerHTML='<div class="notice">Unable to load this form. Check your internet connection and Firebase Firestore security rules.</div>';
+  }
+}
 function csvExport(){if(!form.responses.length){alert("There are no responses to export yet.");return}let headers=[...new Set(form.responses.flatMap(r=>Object.keys(r.answers)))];let rows=[["Submitted at",...headers],...form.responses.map(r=>[r.createdAt,...headers.map(h=>r.answers[h]||"")])];let csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download=(form.slug||"form")+"-responses.csv";a.click();URL.revokeObjectURL(a.href);}
 $("addTypes").addEventListener("click",e=>{let b=e.target.closest("[data-add]");if(b)addField(b.dataset.add)});
 $("questionList").addEventListener("input",e=>{let el=e.target,id=el.dataset.id;if(id&&el.dataset.prop){let f=form.fields.find(x=>x.id===id);f[el.dataset.prop]=el.value;renderPreview()}if(el.dataset.options){let f=form.fields.find(x=>x.id===el.dataset.options);f.options=el.value.split(",").map(x=>x.trim()).filter(Boolean);renderPreview()}});
@@ -115,12 +218,12 @@ $("formTitle").addEventListener("input",e=>{form.title=e.target.value;renderPrev
 $("headerImage").addEventListener("change",e=>{let file=e.target.files[0];if(!file)return;if(file.size>2*1024*1024){alert("Please choose an image smaller than 2 MB.");return}let r=new FileReader();r.onload=()=>{form.headerImage=r.result;renderHeaderImage();renderPreview()};r.readAsDataURL(file)});
 $("headerImagePreview").addEventListener("click",e=>{if(e.target.id==="removeImage"){form.headerImage="";$("headerImage").value="";renderHeaderImage();renderPreview()}});
 document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>showTab(n.dataset.tab)));
-$("saveBtn").onclick=save;$("publishBtn").onclick=()=>{if(!form.title.trim()){alert("Please enter a form title.");return}save();openPublic()};
+$("saveBtn").onclick=save;$("previewBtn").onclick=()=>{if(!form.title.trim()){alert("Please enter a form title.");return}publicFormId=null;openPublic()};$("publishOnlineBtn").onclick=publishOnline;
 $("newFormBtn").onclick=()=>{if(!confirm("Start a new form? Save your current draft first if you need it."))return;form=fresh();syncInputs();renderAll();save();showTab("builder")};
 $("backAdmin").onclick=()=>{$("publicView").classList.add("hidden");$("adminView").classList.remove("hidden");renderAll()};
 $("paymentMode").onchange=e=>{form.paymentMode=e.target.value;$("paymentLinkFields").classList.toggle("hidden",form.paymentMode==="none")};
 $("saveSettings").onclick=()=>{form.slug=$("slug").value;form.accent=$("accent").value;form.paymentMode=$("paymentMode").value;form.paymentUrl=$("paymentUrl").value;form.paymentAmount=$("paymentAmount").value;form.currency=$("currency").value;form.adminEmail=$("adminEmail").value;renderPreview();save();alert("Settings saved in this browser.")};
 $("exportCsv").onclick=csvExport;
-load();renderTypes();syncInputs();renderAll();
+load();renderTypes();syncInputs();renderAll();const requestedForm=new URLSearchParams(window.location.search).get("form");if(requestedForm)loadPublishedForm(requestedForm);
 </script>
 </body></html>
