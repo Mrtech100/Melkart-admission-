@@ -52,6 +52,33 @@
  <div class="footer">Melkart Form Studio · HTML prototype</div>
 </div>
 <div id="publicView" class="public hidden"><div class="toolbar" style="margin-bottom:14px"><button class="btn soft small" id="backAdmin">← Back to editor</button><span class="smallmuted">PUBLIC FORM PREVIEW</span></div><div class="publicbox"><div id="publicHero" class="publichero"></div><div id="publicBody" class="publicbody"></div></div><div class="footer">Thank you for your response.</div></div>
+<script type="module">
+  // Firebase SDK imports
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+
+  // Firebase project configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyBJ0v-XbvhpUANU1ptXbgO5-VwOBNAFQm4",
+    authDomain: "pizza-resto-90250.firebaseapp.com",
+    projectId: "pizza-resto-90250",
+    storageBucket: "pizza-resto-90250.firebasestorage.app",
+    messagingSenderId: "362095535506",
+    appId: "1:362095535506:web:b993299cc95ef795694d4b",
+    measurementId: "G-2PT1JLFN4B"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+
+  // Initialize Google Analytics (requires a supported browser environment)
+  const analytics = getAnalytics(app);
+
+  // Make the initialized Firebase app available to additional modules if needed
+  window.firebaseApp = app;
+  window.firebaseAnalytics = analytics;
+</script>
+
 <script>
 const TYPES=[["short","Short answer"],["long","Long answer"],["email","Email"],["phone","Phone"],["number","Number"],["date","Date"],["choice","Multiple choice"],["dropdown","Dropdown"],["checkbox","Checkboxes"],["file","File upload"]];
 const fresh=()=>({title:"New registration form",description:"Please complete the information below. Fields marked with * are required.",slug:"new-registration-form",accent:"#173b59",headerImage:"",adminEmail:"",paymentMode:"none",paymentUrl:"",paymentAmount:"",currency:"USD",fields:[],responses:[]});
